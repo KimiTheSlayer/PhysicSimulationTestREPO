@@ -1,0 +1,108 @@
+[gd_scene load_steps=17 format=3 uid="uid://dgkhrxjfsb8uf"]
+
+[ext_resource type="Script" uid="uid://nn7rpfgdfnal" path="res://player.gd" id="1_dd2a0"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dd2a0"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_mbay7"]
+sky_material = SubResource("ProceduralSkyMaterial_dd2a0")
+
+[sub_resource type="Environment" id="Environment_6ln0q"]
+background_mode = 2
+sky = SubResource("Sky_mbay7")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sn71v"]
+albedo_color = Color(0.75626934, 0.7498733, 0.96553737, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sn71v"]
+material = SubResource("StandardMaterial3D_sn71v")
+size = Vector3(20, 0.2, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dd2a0"]
+size = Vector3(20, 0.2, 20)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mbay7"]
+bounce = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mbay7"]
+albedo_color = Color(0.90450513, 0.493039, 0.6729686, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_6ln0q"]
+material = SubResource("StandardMaterial3D_mbay7")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kx4ym"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_c04y7"]
+size = Vector3(4, 0.2, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fhcqa"]
+size = Vector3(4, 0.2, 4)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6ln0q"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kx4ym"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_c04y7"]
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_6ln0q")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1950283, 7.909967, 4.0369406)
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_sn71v")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_dd2a0")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.0251923, 0)
+physics_material_override = SubResource("PhysicsMaterial_mbay7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+mesh = SubResource("SphereMesh_6ln0q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("SphereShape3D_kx4ym")
+
+[node name="schräge" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.85486656, -0.5188479, 0, 0.5188479, 0.85486656, 0, 1.5861816, -0.850333)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="schräge"]
+mesh = SubResource("BoxMesh_c04y7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="schräge"]
+shape = SubResource("BoxShape3D_fhcqa")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.0407176, 0)
+use_collision = true
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98150563, 4.178553)
+script = ExtResource("1_dd2a0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_6ln0q")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("CapsuleMesh_kx4ym")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/MeshInstance3D"]
+transform = Transform3D(-0.0006106804, 0.0066578593, 0.14107086, 0.20059845, 0.016073775, 0, 0.017186517, -0.18737411, 0.0050125914, -0.019836009, 0.31714725, -0.5556655)
+mesh = SubResource("CapsuleMesh_c04y7")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5617559, -0.4167652)
